@@ -43,7 +43,7 @@ class BatteryDataLoader:
             return pd.to_numeric(series, errors=errors)
         except Exception:
             pass
-        if getattr(series, 'dtype', None) == object:
+        if getattr(series, 'dtype', None) == np.dtype('O'):
             s = series.astype(str).str.replace(',', '.', regex=False)
             s = s.str.replace(r'[^0-9\.-eE]', '', regex=True)
             return pd.to_numeric(s, errors=errors)
@@ -192,11 +192,6 @@ class BatteryDataLoader:
                                     except Exception:
                                         temperature = np.array([])
                                     time = np.ravel(np.concatenate([np.atleast_1d(x) for x in np.atleast_1d(data[-1])])).astype(np.float64)
-                                    # Емкость кандидата
-                                    try:
-                                        cap_candidate = data[4]
-                                    except Exception:
-                                        cap_candidate = None
                                 except Exception:
                                     print(f"  Не удалось извлечь данные из object-массива для цикла {i}. Пропуск.")
                                     continue
@@ -257,7 +252,7 @@ class BatteryDataLoader:
                     if capacity_data is not None:
                         try:
                             cap_arr = np.atleast_1d(capacity_data)
-                            if getattr(cap_arr, 'dtype', None) == object:
+                            if getattr(cap_arr, 'dtype', None) == np.dtype('O'):
                                 flat = []
                                 for x in cap_arr.ravel():
                                     try:
@@ -439,7 +434,7 @@ class BatteryDataLoader:
             # ДЕБАГ: Вывод информации о реальных столбцах в файле
             print(f"ДЕБАГ CALCE файл {file_path}:")
             print(f"  Реальные столбцы: {list(df.columns)}")
-            print(f"  Первые 3 строки:")
+            print("  Первые 3 строки:")
             print(df.head(3))
             
             cols_norm = {self._sanitize(c): c for c in df.columns}

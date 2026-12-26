@@ -1,9 +1,8 @@
-import torch
 """
 Оценка и визуализация результатов
 """
 import matplotlib.pyplot as plt
-import seaborn as sns
+import torch
 import numpy as np
 from models.utils import calculate_metrics
 from tqdm import tqdm

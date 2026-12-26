@@ -8,7 +8,6 @@ from tqdm import tqdm
 import numpy as np
 import matplotlib.pyplot as plt
 import os
-import config
 from models.utils import calculate_metrics
 from sklearn.model_selection import KFold
 from torch.utils.data import DataLoader, Subset

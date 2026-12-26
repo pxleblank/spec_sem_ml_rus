@@ -2,7 +2,6 @@
 Главный скрипт для запуска всего пайплайна
 """
 import torch
-import numpy as np
 import argparse
 import os
 from config import config

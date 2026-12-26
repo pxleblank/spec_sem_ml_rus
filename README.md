@@ -1,6 +1,8 @@
 # STGBLAM: Оценка деградации батарей
 
-- Зависимости: `pip install -r requirements.txt`
+- В чистом окружении Python 3.13 выполните `python -m pip install -r requirements.txt`, затем `python main.py --help`.
+- Для воспроизведения исходного окружения Windows x64, CPython 3.13 и CUDA 12.8 используйте вместо общего списка `python -m pip install -r requirements.windows-cu128.txt`. Установка загрузит большие пакеты PyTorch.
+- NASA использует файлы MAT и SciPy, CALCE — таблицы XLSX и openpyxl. Перед обучением проверьте наличие файлов. Загрузчик может перейти на синтетические данные, если не удалось получить реальные.
 - Пути данных: ожидается структура `./data/nasa` и `./data/calce`
 
 ## Полный пайплайн
